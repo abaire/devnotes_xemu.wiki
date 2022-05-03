@@ -17,8 +17,8 @@ Files of interest:
 Maps a surface (`vram_addr`) to an OpenGL texture (`gl_buffer`). 
 
 It also tracks various states to perform lazy updates:
-* `bool cleared` - a `NV097_CLEAR_SURFACE` command has been applied to this surface and it has not yet been [marked as dirty](https://github.com/mborgerson/xemu/blob/c2e0067538fa5d24e57effce1adca172db6e8117/hw/xbox/nv2a/pgraph.c#L4441) due to a subsequent draw.
-* `int frame_time`
+* `bool cleared` - a `NV097_CLEAR_SURFACE` command has been applied to this surface and it has not yet been marked as dirty via [pgraph_set_surface_dirty](https://github.com/mborgerson/xemu/blob/c2e0067538fa5d24e57effce1adca172db6e8117/hw/xbox/nv2a/pgraph.c#L4441) due to a subsequent draw.
+* `int frame_time` - the pgraph state contains a simple tracker of the number of `FLIP_INCREMENT_WRITE` events, the surface maintains a copy of the last `frame_time` at which it was populated via [pgraph_populate_surface_binding_entry](https://github.com/mborgerson/xemu/blob/c2e0067538fa5d24e57effce1adca172db6e8117/hw/xbox/nv2a/pgraph.c#L5633), marked dirty via [pgraph_set_surface_dirty](https://github.com/mborgerson/xemu/blob/c2e0067538fa5d24e57effce1adca172db6e8117/hw/xbox/nv2a/pgraph.c#L4441), retrieved via [nv2a_get_framebuffer_surface](https://github.com/mborgerson/xemu/blob/c2e0067538fa5d24e57effce1adca172db6e8117/hw/xbox/nv2a/pgraph.c#L5024) (in the case of the framebuffer surface), or updated from a GL object via [pgraph_update_surface](https://github.com/mborgerson/xemu/blob/c2e0067538fa5d24e57effce1adca172db6e8117/hw/xbox/nv2a/pgraph.c#L5727)
 * `int draw_time`
 * `bool draw_dirty`
 * `bool download_pending`
