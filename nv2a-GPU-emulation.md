@@ -17,7 +17,7 @@ Files of interest:
 Maps a surface (`vram_addr`) to an OpenGL texture (`gl_buffer`). 
 
 It also tracks various states to perform lazy updates:
-* `bool cleared`
+* `bool cleared` - a `NV097_CLEAR_SURFACE` command has been applied to this surface and it has not yet been [marked as dirty](https://github.com/mborgerson/xemu/blob/c2e0067538fa5d24e57effce1adca172db6e8117/hw/xbox/nv2a/pgraph.c#L4441) due to a subsequent draw.
 * `int frame_time`
 * `int draw_time`
 * `bool draw_dirty`
