@@ -12,6 +12,10 @@ Files of interest:
 * The nv2a acts on surfaces, regions of contiguous memory space that may be used for geometry, textures, framebuffers, etc...
 * xemu maps these to appropriate OpenGL devices
 
+[Surface](https://github.com/mborgerson/xemu/blob/c2e0067538fa5d24e57effce1adca172db6e8117/hw/xbox/nv2a/nv2a_int.h#L114) models an xbox surface within the guest.
+
+
+
 
 [SurfaceBinding](https://github.com/mborgerson/xemu/blob/c2e0067538fa5d24e57effce1adca172db6e8117/hw/xbox/nv2a/nv2a_int.h#L133)
 Maps a surface (`vram_addr`) to an OpenGL texture (`gl_buffer`). 
